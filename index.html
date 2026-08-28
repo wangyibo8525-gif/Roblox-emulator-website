@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>Mini 3D Roblox</title>
+    <style>
+        body { margin: 0; background: #111; color: #fff; font-family: sans-serif; text-align: center; overflow: hidden; }
+        #ui { position: absolute; top: 10px; width: 100%; z-index: 10; }
+        .card { background: rgba(34,34,34,0.8); border: 2px solid #3498db; display: inline-block; width: 140px; padding: 10px; margin: 5px; cursor: pointer; border-radius: 8px; }
+        .card:hover { background: rgba(51,51,51,0.9); }
+        #game-ui { display: none; position: absolute; bottom: 20px; left: 20px; text-align: left; background: rgba(0,0,0,0.7); padding: 10px; border-radius: 5px; }
+        #exit-btn { position: absolute; top: 20px; right: 20px; display: none; padding: 10px 15px; background: red; color: white; border: none; cursor: pointer; border-radius: 5px; z-index: 10; }
+        canvas { display: block; }
+    </style>
+    <!-- โหลดไลบรารี Three.js แบบเบา ๆ สำหรับ 3D ผ่าน CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+
+    <div id="ui">
+        <h1>🌐 Mini 3D Roblox</h1>
+        <div id="menu">
+            <h3>เลือกแมพ 3D ที่จะเข้าเล่น:</h3>
+            <div class="card" onclick="loadMap('Obby', 'แมพกระโดดข้ามสิ่งกีดขวาง 3 มิติ โครงสร้างบล็อกลอยฟ้า')">
+                <h3>Obby 3D</h3>
+                <p>แนว: พาร์คัวร์</p>
+            </div>
+            <div class="card" onclick="loadMap('Tycoon', 'แมพสร้างฐานเก็บเงิน โครงสร้างตึกและเครื่องผลิตเงิน')">
+                <h3>Tycoon 3D</h3>
+                <p>แนว: สร้างฐาน</p>
+            </div>
+            <div class="card" onclick="loadMap('Simulator', 'แมพฟาร์มพลัง โครงสร้างเกาะลอยฟ้าและหินตี')">
+                <h3>Simulator 3D</h3>
+                <p>แนว: ตีฟาร์ม</p>
+            </div>
+        </div>
+    </div>
+
+    <button id="exit-btn" onclick="leaveMap()">❌ ออกจากแมพ</button>
+
+    <div id="game-ui">
+        <h2 id="map-name" style="margin:0;"></h2>
+        <p id="map-desc" style="margin:5px 0 0 0; font-size: 14px; color: #ccc;"></p>
+        <p style="margin:5px 0 0 0; font-size: 12px; color: #ffcc00;">ใช้ปุ่ม W A S D หมุนมุมมองเพื่อสำรวจ 3D</p>
+    </div>
+
+    <!-- โหลดสคริปต์หลัก (ชื่อยาวตามเงื่อนไข) -->
+    <script src="roblox-3d-engine-script-v2.js"></script>
+</body>
+</html>
